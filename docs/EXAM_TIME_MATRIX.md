@@ -1,9 +1,11 @@
 # SAEM Exam Time Matrix
 
-Status: staged product plan, updated 2026-11-09. This is the exam-product
-time matrix; it does not change the QCOS Work-Time Engine slice order in
-[docs/qcos/WORKMATRIX.md](qcos/WORKMATRIX.md). **Verified** means code or a
-test has demonstrated the behavior. **Planned** means it has not.
+Status: staged product plan. This is the exam-product work plan, separate
+from the exact-computation kernel. Kernel capabilities and their current
+evidence are summarized in
+[docs/SAEM_LONG_TERM_ROADMAP.md](SAEM_LONG_TERM_ROADMAP.md) and
+[saem-unified/docs/ATSW.md](../saem-unified/docs/ATSW.md). **Verified** means
+code or a test has demonstrated the behavior. **Planned** means it has not.
 
 ## 1. Product boundary
 

@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "cos_alg.h"
+#include "cos_atsw.h"
 #include "cos_rat.h"
 #include "cos_status.h"
 
@@ -68,6 +69,46 @@ int saem_kernel_algebra_norm(uint32_t level, const char *const *component_text,
   if (status != COS_OK) return status;
 
   const size_t length = cos_rat_format(norm, formatted, sizeof formatted);
+  if (length == 0U || length >= out_capacity) return COS_E_RANGE;
+  memcpy(out, formatted, length + 1U);
+  return COS_OK;
+}
+
+int saem_kernel_atsw_action(const char *const *mass_text,
+                            const char *const *velocity_text,
+                            const char *const *ds_text,
+                            size_t count, char *out, size_t out_capacity) {
+  CosAtswPoint points[COS_ATSW_MAX_POINTS];
+  CosRat action;
+  CosStatus status;
+  char formatted[64];
+
+  if (mass_text == NULL || velocity_text == NULL || ds_text == NULL ||
+      count == 0U || count > COS_ATSW_MAX_POINTS ||
+      out == NULL || out_capacity == 0U) {
+    return COS_E_INVALID;
+  }
+
+  for (size_t i = 0; i < count; ++i) {
+    if (mass_text[i] == NULL || velocity_text[i] == NULL ||
+        ds_text[i] == NULL) {
+      return COS_E_INVALID;
+    }
+    status = cos_rat_parse((const uint8_t *)mass_text[i],
+                           strlen(mass_text[i]), &points[i].mass);
+    if (status != COS_OK) return status;
+    status = cos_rat_parse((const uint8_t *)velocity_text[i],
+                           strlen(velocity_text[i]), &points[i].velocity);
+    if (status != COS_OK) return status;
+    status = cos_rat_parse((const uint8_t *)ds_text[i],
+                           strlen(ds_text[i]), &points[i].ds);
+    if (status != COS_OK) return status;
+  }
+
+  status = cos_atsw_action_eval(points, count, &action);
+  if (status != COS_OK) return status;
+
+  const size_t length = cos_rat_format(action, formatted, sizeof formatted);
   if (length == 0U || length >= out_capacity) return COS_E_RANGE;
   memcpy(out, formatted, length + 1U);
   return COS_OK;

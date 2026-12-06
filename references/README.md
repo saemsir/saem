@@ -2,8 +2,8 @@
 
 The source archives and source snapshots are references, not runtime
 dependencies of the channel website. Supplied books are now organized by task
-under [`books/`](../books/); the current Work-Time Engine reading queue is in
-[`docs/qcos/WORKMATRIX.md`](../docs/qcos/WORKMATRIX.md).
+under [`books/`](../books/); the Saem product and kernel roadmap is in
+[`docs/SAEM_LONG_TERM_ROADMAP.md`](../docs/SAEM_LONG_TERM_ROADMAP.md).
 
 ## Archives
 

@@ -114,6 +114,7 @@ def build_kernel_library(output_dir):
         str(ROOT / "kernel_bridge.c"),
         str(KERNEL_ROOT / "cos_rat.c"),
         str(KERNEL_ROOT / "cos_alg.c"),
+        str(KERNEL_ROOT / "cos_atsw.c"),
         "-o",
         str(output_path),
     ]
@@ -144,6 +145,15 @@ class C17Kernel:
             ctypes.c_size_t,
         ]
         self.library.saem_kernel_algebra_norm.restype = ctypes.c_int
+        self.library.saem_kernel_atsw_action.argtypes = [
+            ctypes.POINTER(ctypes.c_char_p),
+            ctypes.POINTER(ctypes.c_char_p),
+            ctypes.POINTER(ctypes.c_char_p),
+            ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_char),
+            ctypes.c_size_t,
+        ]
+        self.library.saem_kernel_atsw_action.restype = ctypes.c_int
 
     def calculate(self, operation, left, right):
         output = ctypes.create_string_buffer(MAX_OUTPUT_BYTES)
@@ -157,22 +167,21 @@ class C17Kernel:
         return status, output.value.decode("ascii") if status == 0 else None
 
     def calculate_atsw_action(self, points):
-        total = "0"
-        for point in points:
-            status, product = self.calculate(
-                "multiply",
-                point["mass"],
-                point["velocity"],
-            )
-            if status != 0:
-                return status, None
-            status, segment = self.calculate("multiply", product, point["ds"])
-            if status != 0:
-                return status, None
-            status, total = self.calculate("add", total, segment)
-            if status != 0:
-                return status, None
-        return 0, total
+        count = len(points)
+        mass = (ctypes.c_char_p * count)(
+            *(point["mass"].encode("ascii") for point in points)
+        )
+        velocity = (ctypes.c_char_p * count)(
+            *(point["velocity"].encode("ascii") for point in points)
+        )
+        ds = (ctypes.c_char_p * count)(
+            *(point["ds"].encode("ascii") for point in points)
+        )
+        output = ctypes.create_string_buffer(MAX_OUTPUT_BYTES)
+        status = self.library.saem_kernel_atsw_action(
+            mass, velocity, ds, count, output, len(output)
+        )
+        return status, output.value.decode("ascii") if status == 0 else None
 
     def algebra_norm(self, level, components):
         encoded = (ctypes.c_char_p * len(components))(

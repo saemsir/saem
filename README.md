@@ -41,7 +41,7 @@ versioned API binds to loopback by default and exposes bounded demonstrations:
 | `GET /api/v1/health` | Report the API and linked kernel status. |
 | `GET /api/v1/papers` | Return the local paper-file inventory; not paper contents. |
 | `POST /api/v1/kernel/rational` | Exact rational add, subtract, multiply, and divide. |
-| `POST /api/v1/atsw/action` | Compute an exact finite discrete action-cost sum from 1-32 supplied points. |
+| `POST /api/v1/atsw/action` | Compute an exact finite discrete action-cost sum through the C17 ATSW slice, from 1-32 supplied points. |
 | `POST /api/v1/algebra/norm` | Compute an exact squared norm in Q, Q(i), H, or O, with up to 8 components. |
 
 The API validates JSON shape, input sizes, types, and operation bounds before
@@ -50,25 +50,30 @@ these demonstrations do not silently pass through floating-point arithmetic.
 The algebra levels are Q, complex numbers, quaternions, and octonions; level 4
 and higher are unsupported and refused.
 
-**ATSW status:** the action route is only a finite discrete sum of `m * v * ds`.
-It does not implement stationary-path search, null-vector superposition,
-observer transforms, WTM/RTM/STM/LTM/TLM synchronization, or the full ATSW
-engine. Those remain design and implementation work.
+**ATSW status:** the action route is a verified C17 finite discrete sum of
+`m * v * ds` across 1-32 points. It does not implement stationary-path search,
+null-vector superposition, observer transforms, WTM/RTM/STM/LTM/TLM
+synchronization, or the full ATSW engine. Those remain design and
+implementation work.
 
-### QCOS and computational core
+### Exact-computation kernel
 
-The active restored source tree is [`saem-unified/`](saem-unified/), separate
-from the root website. Its C17 kernel includes exact rational and algebra
-operations, bounded rational-matrix operations, and related state, gate,
-journal, seal, governance, and real-time modules. C++17 domain and reference
-engines are also maintained separately. Each subsystem's implementation and
-verification status is recorded in its own status documents; the presence of
-source code does not mean every engine is integrated into the website.
+The active source tree is [`saem-unified/`](saem-unified/), separate from the
+root website. Its C17 core includes exact rational and algebra operations,
+bounded rational-matrix operations, and pool/register, gate, journal, seal,
+WAL, and RISC-V instruction modules. C++17 domain and reference engines are
+also maintained separately. The former QCOS notes described additional
+governance and real-time planner modules, but those sources are not present in
+the active tree; see the [capability map and roadmap](docs/SAEM_LONG_TERM_ROADMAP.md).
+The presence of source code does not mean every engine is integrated into the
+website.
 
-The API currently bridges only the rational, algebra-norm, and discrete ATSW
-demonstrations listed above. Exam scoring, question generation, paper
-interpretation, and prediction are not kernel capabilities. No public student
-API currently calls this C17 service.
+The local API currently bridges only the rational, algebra-norm, and discrete
+ATSW demonstrations listed above. The separate `saem-unified/` source tree
+also contains a tested JavaScript reference exam/forecast engine and a C++
+Math Brain port, neither connected to the public site or dynamic API. These
+are application-domain capabilities, not C17 kernel capabilities. No public
+student API currently calls this C17 service.
 
 ## Architecture and data boundaries
 
@@ -167,9 +172,9 @@ results are local; consult `saem-unified/docs/STATUS.md` and
 | `tools/` | Corpus build/validation and channel-feed preparation. |
 | `dynamic-site/` | Loopback API prototype, C bridge, browser demo, and tests. |
 | `saem-unified/` | Restored C++17 and C17 implementation, build tools, and tests. |
-| `QCOS/` | QCOS specifications and work/read matrices, including ATSW design. |
 | `docs/SAEM_EDTECH_ARCHITECTURE.md` | Product boundaries, evidence gates, and implementation plan. |
 | `docs/EXAM_TIME_MATRIX.md` | Exam-content workflow, status, and staged deliverables. |
+| `docs/SAEM_LONG_TERM_ROADMAP.md` | Long-term EdTech vision, capability migration, and staged exit gates. |
 
 Use the buildable source tree in `saem-unified/` for kernel work. Archived
 bundle snapshots under `references/` are reference material, not the active
@@ -177,41 +182,32 @@ build input.
 
 ## How to move the project forward
 
-Follow the specification and status in `QCOS/INSTRUCTIONS_2026-11-29.md`,
-`QCOS/CONSTITUTION.md`, `QCOS/WORKMATRIX.md`, and
-`QCOS/READMATRIX.md`. In particular, keep the kernel's work-time gates in
-their documented order; do not describe an architectural plan as an
-implemented capability.
+Follow the staged gates in
+[the Saem long-term roadmap](docs/SAEM_LONG_TERM_ROADMAP.md). Do not describe
+an architectural proposal as an implemented capability.
 
-1. **Finish ATSW as a tested kernel slice.** Translate the QCOS definition into
-   explicit types, invariants, bounded inputs, and refusal behavior. Implement
-   the required path/observer/synchronization stages in their specified order;
-   verify them against an independent oracle and adversarial boundary cases.
-   Keep the existing API sum labelled as a demonstration until this work is
-   complete.
-2. **Expose only verified operations.** Extend the versioned adapter after the
-   corresponding core behavior has tests. Define request and response schemas,
-   limits, errors, and compatibility tests; never return a success-shaped
-   fallback for unsupported inputs.
-3. **Map and review exam content.** Resolve source metadata and rights,
+1. **Map and review exam content.** Resolve source metadata and rights,
    preserve hashes/provenance, and review extracted questions, assets, answer
    keys, solutions, topics, language, and exam rules. Do not put unreviewed
    content into student mocks or forecasts.
-4. **Build one exact exam workflow at a time.** Implement a selected
+2. **Build one exact exam workflow at a time.** Implement a selected
    exam/rule-profile mock with supported question types, timing, navigation,
    scoring, and worked review. Test against reviewed fixtures before expanding
    to other exams or formats.
-5. **Validate the learning outlook.** Keep target-year data out of training,
+3. **Validate the learning outlook.** Keep target-year data out of training,
    report coverage and uncertainty, compare against a historical baseline,
    and suppress probabilities unless held-out evidence meets documented
    thresholds. Do not claim question-level prediction without separate
    evidence.
-6. **Choose production hosting deliberately.** Before deploying a student
+4. **Expose only verified operations.** Extend the versioned adapter only
+   after corresponding core behavior has tests. Define schemas, limits,
+   errors, and compatibility tests; never return a success-shaped fallback.
+5. **Choose production hosting deliberately.** Before deploying a student
    service, settle authentication, privacy/retention, content permissions,
    rate and resource limits, observability, recovery, accessibility, and
    operational ownership. Keep GitHub Pages as the static site until a
    separately reviewed backend is ready.
 
-The project is ready to progress through small, independently testable
-deliverables: reviewed source mapping, a single ATSW slice, one reviewed exam
-profile, and only then a production service.
+The immediate product work is reviewed source mapping and one supported
+exam workflow. The exact finite ATSW action slice is already implemented, but
+the wider path/observer/synchronization engine remains future work.

@@ -1,9 +1,10 @@
 # WORKMATRIX: historical snapshot (2026-11-06)
 
-This copy is retained from the restored source bundle and its slice statuses
-are stale. Use the active [Work-Time Engine matrix](../../docs/qcos/WORKMATRIX.md)
-and [operating guide](../../docs/qcos/WORK_TIME_ENGINE_GUIDE.md) for all
-current scope, status, and continuation decisions.
+This copy is a historical Work-Time Engine specification. Its planned
+relations, registry, calculus, and self-repair slices are not implemented by
+this file. Use [the current Saem roadmap](../../docs/SAEM_LONG_TERM_ROADMAP.md)
+for product priorities and [ATSW status](ATSW.md) for the implemented action
+slice. Do not treat this historical document as an active execution plan.
 
 The user's TOP PRIORITY (2026-11-04 19:08 IST; the Creator Book `Vision Instructions for QCOS.pdf`): an n-dimensional quaternion/octonion matrix engine that explores algebraic geometry,
 differential geometry and linear algebra, with axes vision, architecture, steps, problems, solutions, books, maths, physics, computation, concepts, equations, code (and more, added with time),

@@ -60,6 +60,7 @@ PROGRAMS = {
     "wal": ("c17_wal_test.c", ["cos_wal.c", "cos_sha256.c"], False),
     "journal": ("c17_journal_test.c", ["cos_journal.c", "cos_wal.c", "cos_sha256.c"], True),
     "rat": ("c17_rat_test.c", ["cos_rat.c"], False),
+    "atsw": ("c17_atsw_test.c", ["cos_atsw.c", "cos_rat.c"], False),
     "alg": ("c17_alg_test.c", ["cos_alg.c", "cos_rat.c"], False),
     "mat": ("c17_mat_test.c", ["cos_mat.c", "cos_rat.c"], False),
     "gate": ("c17_gate_test.c", ["cos_gate.c"], True),

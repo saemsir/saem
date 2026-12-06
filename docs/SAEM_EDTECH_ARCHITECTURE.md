@@ -1,12 +1,15 @@
 # Saem Global EdTech: staged product and systems architecture
 
-Status: architecture proposal for this workspace, 2026-11-09. It separates
+Status: architecture proposal for this workspace, updated 2026-12-06. It separates
 verified material from planned work; it does not claim that a production
 backend or RISC-V deployment already exists.
 
 The exam product's staged scope, corpus gates, data axes, prediction
 validation, and kernel boundary are tracked in the
 [Exam Time Matrix](EXAM_TIME_MATRIX.md).
+The long-range product stages and the migration of reusable QCOS engineering
+ideas into Saem are recorded in the
+[Saem long-term roadmap](SAEM_LONG_TERM_ROADMAP.md).
 
 ## Product direction
 
@@ -40,7 +43,7 @@ EdTech domain engine   C17 kernel service
                  later: constrained RISC-V
 ```
 
-The dynamic student website backed by a C17 service is the active product
+The dynamic student website backed by a C17 service is the intended product
 direction. The current root website is still static and GitHub Pages does not
 execute C17; it must not claim to call a production exam service that has not
 been built. A loopback-only dynamic-site/kernel vertical slice is implemented
@@ -75,7 +78,7 @@ all compiled into the browser or placed in one runtime.
 | HTML, CSS, JavaScript | Student website and browser presentation. The existing channel page stays static during development; the intended exam product is a dynamic frontend calling versioned APIs. |
 | Python | Local/offline application shell, import/export, UI orchestration, and test automation. It must not be trusted to change QCOS-protected state. |
 | C++17 | Existing EdTech domain/solver and forecast modules in the archived Saem source bundle; isolate behind the JSON-lines/API boundary and preserve differential tests. |
-| C17 | QCOS/saem kernel, gates, bounded state, and exact rational/algebra primitives. A separately built server adapter may expose selected operations; the kernel is not the whole customer-facing app or a web server. |
+| C17 | Saem exact-computation core, gates, bounded state, and exact rational/algebra primitives. A separately built server adapter may expose selected operations; the kernel is not the whole customer-facing app or a web server. |
 | C | The website's cross-language section includes a small integer-arithmetic example for comparison; production backend code remains C17. |
 | Rust | Open Math Harness itself and, if useful, standalone local developer/administration tools. Use a process/JSON boundary first; do not add unverified FFI ownership or runtime coupling. |
 | R | Offline statistics exploration, visualizations, and forecast analysis. Promote a result only after reproducible tests and porting it to a supported runtime. |
@@ -185,6 +188,11 @@ data/configuration with tests, not hidden assumptions in UI code.
 
 ### Present in this repository
 
+- [The separate Saem Unified source tree](../saem-unified/README.md) contains
+  a tested JavaScript reference forecaster/mock engine, a C++ Math Brain port,
+  and the bounded C17 computation core. The reference engine is not wired into
+  the public site or dynamic API; its tests do not establish production
+  forecast accuracy or content rights.
 - [index.html](../index.html), [style.css](../style.css), and
   [script.js](../script.js): an existing one-page Saem Physics channel site
   with video, playlist, topic, admission, Telegram, and live-class links.
@@ -224,6 +232,39 @@ The supplied books and archives are kept unmodified under `references/`;
 add reviewed notes and licensed integrations beside them, not into their
 contents.
 
+## QCOS capabilities carried into the EdTech vision
+
+The former QCOS design folder mixed tested kernel work, historical status
+notes, research proposals, and personal/source-reading material. The useful
+engineering patterns carried forward are exact-or-refuse arithmetic,
+statically bounded core operations, independent test oracles, explicit
+provenance, auditable changes, and separation between student-facing policy
+and low-level computation.
+
+The active source tree currently contains the rational, algebra, rational
+matrix, core gate/seal/journal, pool/register, and RISC-V instruction modules.
+The local adapter currently exposes rational arithmetic, algebra norm, and
+the finite discrete ATSW action sum. It does not expose exam scoring, paper
+interpretation, forecasts, or a full ATSW engine.
+
+QCOS notes describe additional work-time/read-time planners, stability
+governors, error-correcting channels, DNA tables, self-repair, SIR, a Linux
+sandbox, and a RISC-V 4+1 monitor as built or planned in various historical
+states. The corresponding WTM/RTM/gov/channel/DNA source modules are not
+present in the active checkout, so those claims are archival leads, not
+available product features. Treat them as future research until their
+implementation, tests, and independent verification are restored and run.
+
+The EdTech product adopts only the relevant principles: provenance and review
+for content, fair and documented scoring rules, learner privacy, explicit
+failure behavior, and evidence-gated forecasts. It does not turn religious
+texts or personal governance proposals into machine-enforced student policy,
+and does not adopt speculative quantum, biological, or operating-system
+claims as product capabilities.
+
+See the [long-term roadmap](SAEM_LONG_TERM_ROADMAP.md) for the full capability
+map, migration boundaries, and staged exit gates.
+
 ## Delivery stages
 
 | Stage | Deliverable | Exit condition |
@@ -232,7 +273,7 @@ contents.
 | 1 — Recover the EdTech baseline | Restore the checked Saem source bundle into a clearly named subdirectory, inspect its exact build/test commands, and reconcile its recorded status with current source/tests. | Clean, repeatable build and tests; no overwriting the channel site. |
 | 2 — Local learning shell | Connect a minimal Python UI to the existing C++ engine through a documented, bounded JSON interface; keep local content and progress on device. | Import, reviewed question display, and one mock-test flow work offline with integration tests. |
 | 3 — Auditable forecasting | Add paper normalization, reviewed labels, past-only back-tests, calibration reporting, and explicit low-evidence behavior. | Reproducible evaluation beats or explains its baseline; every output has provenance and uncertainty. |
-| 4 — QCOS and mathematics | Use QCOS gates/exact math where the restored implementation actually supports a calculation. Evaluate Open Math Harness separately for proof-verification work; keep it outside the scoring authority until independently validated. | Cross-language contract tests, exact-answer or explicit-refusal behavior, and no unsupported proof/forecast claims. |
+| 4 — Exact mathematics and verification | Use the active bounded C17 exact-math/core interfaces only for calculations whose contracts and tests are clear. Evaluate Open Math Harness separately for proof-verification work; keep it outside the scoring authority until independently validated. | Cross-language contract tests, exact-answer or explicit-refusal behavior, and no unsupported proof/forecast claims. |
 | 5 — RISC-V and scale | Port or deploy bounded components to a specified RISC-V board/simulator only after the software contract is stable. | Target-specific builds, simulator or hardware tests, measured resource limits, and a recovery path. |
 
 ### Stage 1 verification in this workspace

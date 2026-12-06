@@ -1,5 +1,17 @@
 # Saem Unified: status and handoff
 
+## Migration note (2026-12-06)
+
+The QCOS design archive and its bundle-generator paths are removed from the
+working tree; this task also rewrites the published `main` branch history.
+The current EdTech vision,
+capability boundaries, and long-term stages are in
+[docs/SAEM_LONG_TERM_ROADMAP.md](docs/SAEM_LONG_TERM_ROADMAP.md). Kernel status
+is in [saem-unified/docs/STATUS.md](saem-unified/docs/STATUS.md), and the
+finite ATSW slice is in [saem-unified/docs/ATSW.md](saem-unified/docs/ATSW.md).
+The dated sections below are historical handoff records, not current work
+instructions.
+
 ## CURRENT WORKSPACE HANDOFF (2026-11-08)
 
 - The repository root is the redesigned Saem Physics static channel site; the recovered,
@@ -32,10 +44,9 @@
   unverified implementation proposals; it is not the product or WTE authority.
   The PDF also contains credential-like examples; see `books/edtech/README.md`
   and rotate any real credential.
-- The repeatable Work-Time Engine slice order, verification gates, stop rules,
-  and checkpoint procedure are in
-  [WORK_TIME_ENGINE_GUIDE.md](docs/qcos/WORK_TIME_ENGINE_GUIDE.md). The
-  rational S2 `cos_mat` API is verified; the next kernel slice is S3.
+- The repeatable Work-Time Engine procedure was in the former QCOS guide,
+  which has been removed. The active source tree contains the rational
+  `cos_mat` API; future kernel priorities are governed by the root roadmap.
 - The Pages workflow stages only website assets, the small
   `student-studio.js` browser learning module, and generated `channel-feed.json`; it
   deliberately excludes research books and backend sources from the deployed
@@ -84,7 +95,7 @@
 
 ## LATEST (2026-11-08): read this block first, then the PREVIOUS block and START HERE
 
-- Standing orders: `STANDING_ORDERS.md` (sections 1, 6c, 6d are new). TOP PRIORITY since 2026-11-04 19:08 IST: the Work-Time Engine, spec and slice table in `docs/qcos/WORKMATRIX.md`. Live project instructions were verified with `project_info` and saved verbatim in `INSTRUCTIONS_2026-11-06.md` (made with `tools/snap_instructions.py`).
+- Standing orders: `STANDING_ORDERS.md` (historical). The 2026-11-04 Work-Time Engine priority and its former slice matrix are historical, not the current EdTech work queue. Live project instructions were verified with `project_info` and saved verbatim in `INSTRUCTIONS_2026-11-06.md` (made with `tools/snap_instructions.py`).
 - DONE and VERIFIED: engine slice 1 `core/c17/cos_alg.{h,c}`, the exact Cayley-Dickson tower Q, Q(i), Hamilton quaternions, octonions (level 4+ refused: sedenion zero divisor (e1+e10)(e4-e15) = 0). Proofs: `core/tests/c17_alg_test.c` (353,429 exact checks, all pass), `tools/check_alg.py` against the independent pair-rule oracle `tools/alg_oracle.py` (19 groups, 23 of 23 seeded faults caught), Baez's published convention reached through an explicit isomorphism. The 2026-11-08 quick C17 check also passes all O2 C tests and the independent rational oracle.
 - Reading logged: `docs/DAILY_INTUITION.md` entry 2026-11-04 to 2026-11-06 (Baez, Artin, 18.701, 18.755, Hamilton's Lectures on Quaternions, Lagrange, Einstein 1916, Strang). Not yet read: Turing set, Fourier, MIT 18.03/8.04/8.321, `computation_structures-mit.pdf`.
 - DONE: slice 1.5 `cos_rat` wide addition/subtraction. The hand-written two-limb path uses no `__int128`; it reduces before checking fit. The 192,805-command Fraction oracle reports zero exact-fit refusals. `python3 tools/check_c17.py --quick` reports 54/55 only because `ld.lld` is unavailable for the linked RISC-V audit; all C17 O2 tests, including rational tests, pass.
@@ -96,7 +107,7 @@
 
 - Standing orders (user, 2026-11-01 01:16 and earlier) are in `docs/STANDING_ORDERS.md`: read the matching project books BEFORE every work item and log them in `docs/DAILY_INTUITION.md`; save to the project before the usage limit.
 - DONE today: the E51 single-hart atomic profile of the sovereign kernel (`core/c17/cos_atomic.h`, `-DCOS_SINGLE_HART=1`), proven from object code; new status `COS_E_BUSY`; `check_c17.py` 33 of 33, full run green (O0/O2/O3/clang/asan/tsan and one-hart variants).
-  Design documents written: `docs/qcos/RISCV_QCOS.md` (4+1, atomic profiles, PMP/Smepmp, the door, FU540 errata), `docs/qcos/LINUX_QCOS.md` (role of Linux, `qcosd`, mechanism table with `path:line`),
+  Design documents written in the former QCOS archive (now removed): RISC-V 4+1/monitor, PMP/Smepmp, IPC-door, and Linux sandbox proposals,
   `docs/knowledge/linux.md`, `docs/knowledge/riscv_llvm.md`.
 - PROJECT INSTRUCTIONS changed (seen 2026-11-01): (1) frontend is now "Python ... and Rust" (metadata orchestration, logical shaping, topology routing; Rust 1.97 is installed, std only unless a crate can be fetched);
   (2) a compiler-backend brief: C17 backend parses Machine IR (MIR) nodes and emits raw 32-bit RISC-V instruction words into a static buffer, prepends a boot reset vector, writes a flat image `qcos_kernel.bin`, bypassing text assemblers;

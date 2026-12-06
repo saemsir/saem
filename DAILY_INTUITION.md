@@ -1,5 +1,9 @@
 # Daily intuition log (newest first)
 
+> Historical research and decision log. Paths to the removed QCOS design
+> archive below record what earlier entries consulted; current product
+> priorities are in [the Saem roadmap](docs/SAEM_LONG_TERM_ROADMAP.md).
+
 ## 2026-11-09 (continued): calibrated outlook and private answer-key scoring
 
 Work item: finish the static Exam Time Matrix iteration with evidence-gated
@@ -234,7 +238,8 @@ kernel does.
   full-book review in [books/edtech/README.md](books/edtech/README.md)
   (especially pp. 58-62 and 151-177), the current
   [exam UI](index.html), [student model](student-studio.js), and the ordered
-  [QCOS Work-Time Engine matrix](docs/qcos/WORKMATRIX.md). The book's
+  former QCOS Work-Time Engine matrix (removed; its surviving product lessons
+  are summarized in [the roadmap](docs/SAEM_LONG_TERM_ROADMAP.md)). The book's
   calm-explanation, offline-access, provenance, and human-review principles
   inform the workflow; its competing platform proposals are not treated as
   implemented requirements.
@@ -497,8 +502,8 @@ boundaries explicit.
   source notes in [books/edtech/README.md](books/edtech/README.md); the staged
   system boundaries in
   [SAEM_EDTECH_ARCHITECTURE.md](docs/SAEM_EDTECH_ARCHITECTURE.md); and the
-  current [Work-Time Engine matrix](docs/qcos/WORKMATRIX.md) and
-  [operating guide](docs/qcos/WORK_TIME_ENGINE_GUIDE.md). No additional PDF
+  then-current Work-Time Engine matrix and operating guide (both removed;
+  see [the roadmap](docs/SAEM_LONG_TERM_ROADMAP.md)). No additional PDF
   pages were reviewed for this documentation-only item.
 - **Equation/invariant:** retain the existing visual lesson's
   `x(t) = ut + 1/2 at^2` as a frontend example, not a forecast formula.
@@ -514,7 +519,7 @@ boundaries explicit.
   slices before S2 passes.
 - **Changed:** added the dated three-lane update and owner actions to
   [README.md](README.md), and saved the lane order and integration rules in
-  [WORKMATRIX.md](docs/qcos/WORKMATRIX.md). No runtime code changed.
+  the former Work-Time Engine matrix, since removed. No runtime code changed.
 - **Verification:** documentation review and `git diff --check`; no code tests
   are applicable. Next: read the queued matrix references and begin S2
   `cos_mat`; separately choose the first learner cohort and paper-data
@@ -566,7 +571,7 @@ Engine resumable slice by slice, with explicit scope and verification gates.
 
 ### What changed
 
-- Added [WORK_TIME_ENGINE_GUIDE.md](docs/qcos/WORK_TIME_ENGINE_GUIDE.md) with
+- Added the then-current Work-Time Engine guide (since removed) with
   the fixed S1, S1.5, S2, S3, S4, S5, S6, S7 order, resume protocol,
   per-slice entry and exit gates, stop rules, and checkpoint requirements.
   Linked it from the
@@ -650,7 +655,7 @@ reference books into the active Work-Time Engine matrix for continuity.
 
 - Read [INSTRUCTIONS_2026-11-06.md](INSTRUCTIONS_2026-11-06.md),
   [STANDING_ORDERS.md](STANDING_ORDERS.md), the current
-  [Work-Time Engine matrix](docs/qcos/WORKMATRIX.md), and the backend status.
+  then-current Work-Time Engine matrix (since removed), and the backend status.
   The saved instruction snapshot confirms the Work-Time Engine priority;
   slice 2 `cos_mat` is the next implementation slice.
 - Identified new references for matrix/projection work, calculus and Fourier,
@@ -668,7 +673,7 @@ reference books into the active Work-Time Engine matrix for continuity.
 ### What changed and next action
 
 - Added a filename-based, explicitly unread routing table to
-  [WORKMATRIX.md](docs/qcos/WORKMATRIX.md), with a three-source reading batch
+  the then-current Work-Time Engine matrix (since removed), with a three-source reading batch
   for the next S2 work item and later-slice queues for the remaining books.
 - Clarified in [references/README.md](references/README.md) that books are
   indexed by topic in the book library.
@@ -755,9 +760,10 @@ and continue the authoritative Work-Time Engine priority.
 ### Materials and structure
 
 - Read the existing root [README.md](README.md), architecture and QCOS notes,
-  [WORKMATRIX.md](docs/qcos/WORKMATRIX.md), the backend rational API,
+  former Work-Time Engine matrix (since removed), the backend rational API,
   implementation, tests, and Fraction-oracle logic.
-- Grouped QCOS design and the Work-Time Engine plan in [docs/qcos/](docs/qcos/).
+- Grouped QCOS design and the Work-Time Engine plan in the former `docs/qcos/`
+  directory, since removed; current migration notes are in the roadmap.
   Grouped the supplied PDFs and source archives under [references/](references/),
   with indexes in each folder. The static website stays at the repository root;
   the restored C17/C++ source remains isolated in [saem-unified/](saem-unified/).
@@ -902,7 +908,7 @@ Each entry: books and sections read, equations and invariants, code patterns, fa
 
 Work item: the user's TOP PRIORITY (2026-11-04 19:08 IST, and in the Creator Book `Vision Instructions for QCOS.pdf`): an n-dimensional quaternion/octonion matrix engine
 (algebraic geometry, differential geometry, linear algebra) with axes vision, architecture, steps, problems, solutions, books, maths, physics, computation, concepts, equations, code,
-a last axis = time, relations and functions in the cells, and a calculus layer on top; so that anyone, and QCOS itself, can complete, upgrade and repair QCOS. Spec: `docs/qcos/WORKMATRIX.md`.
+a last axis = time, relations and functions in the cells, and a calculus layer on top; so that anyone, and QCOS itself, can complete, upgrade and repair QCOS. The former specification was `docs/qcos/WORKMATRIX.md`; relevant ideas are summarized in the current roadmap.
 Books read (project copies; "verified" = read in the extracted text):
 `octonions.pdf` (Baez, The Octonions, Bull. AMS 39, 2002) 1.1, 2.1 to 2.4, 4.1; `conway_smith.pdf` (this is Baez's REVIEW of Conway and Smith, not the book);
 `ArtinAlgebra.pdf` (Artin, Algebra 2nd ed.) 9.3, 9.4, 11.1, 11.3, 11.7, M.4; `mit18_701f21_full_lec_new.pdf` lecture 29; `mit18_755_s24_lec_full.pdf` 6.2 and Ex 3.9;
@@ -1019,7 +1025,7 @@ Books read, from the project copies (not only the repo clones): `riscv-privilege
   A surprise from this reading-and-checking loop: a linked image without `.riscv.attributes` shows A, M and C instructions as `<unknown>`; the checker now passes `--mattr`.
 - `tools/check_c17.py`: atomics-only-through-the-header rule; every source built in both profiles under gcc and clang; one-hart test variants (`sh-O2`, `sh-clang-O2`, `sh-asan`); 33 checks, full run green.
 - Tests: threads replaced by a re-entry test (journal) and sequential workloads (pool, core) in the one-hart build.
-- Not changed, deliberately: PMP, Smepmp, the door and the OTP counter are designs only (`docs/qcos/RISCV_QCOS.md` sections 3 to 5); the lock's spin loop stays a plain test-and-set (a test-and-test-and-set refinement needs `cache & structure.pdf` read first).
+- Not changed, deliberately: PMP, Smepmp, the door and the OTP counter were design-only proposals in the former QCOS RISC-V notes (removed; see the current roadmap); the lock's spin loop stays a plain test-and-set (a test-and-test-and-set refinement needs `cache & structure.pdf` read first).
 
 ### Next reading (planned)
 

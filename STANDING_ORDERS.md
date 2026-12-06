@@ -1,6 +1,6 @@
-# QCOS standing orders (READ THIS FIRST: every day, every session, every new model)
+# Saem standing orders (includes historical QCOS directives)
 
-Owner: manhoodwild@gmail.com (India, IST). Kept by the assistant. Last updated 2026-11-09 (IST).
+Owner: manhoodwild@gmail.com (India, IST). Kept by the assistant. Last updated 2026-12-06 (IST).
 Why this file exists: the work is long, sessions are short, and a different model may start tomorrow with no memory.
 If you are that model: read sections 1 to 3 now, then `docs/STATUS.md`, then continue. Do not ask the user to repeat anything written here.
 
@@ -16,7 +16,7 @@ If you are that model: read sections 1 to 3 now, then `docs/STATUS.md`, then con
 5. 2026-10-27: absorb the xv6 sources for the vision. Done: `docs/knowledge/xv6.md`.
 6. 2026-10-01: the product. Offline software for teachers and students in India (mobile, iOS, desktop). It predicts exam papers from up to 30 years of past papers, ranks probable topics and questions, and delivers them with solutions in a timed mock-test machine. Output language and script follow the exam paper. Faculty opinion is optional and minimal. The interface must look like the two earlier HTML files (`saem-physics-exam-forecaster.html`, `saem-physics-mock-test-1.html`).
 7. "Continue" means: take the next item in `docs/STATUS.md`, do it, save it, and tell the user in two or three plain sentences.
-8. 2026-11-04 19:08 IST: TOP PRIORITY, before everything else in the backlog: the Work-Time Engine, an n-dimensional quaternion/octonion matrix engine with a time axis, relations and functions in its cells and a calculus layer on top, so that anyone and QCOS itself can complete, upgrade and repair QCOS ("it's a very long work so do bit by bit slowly wisely"). Spec and status: `docs/qcos/WORKMATRIX.md`; repeatable procedure: `docs/qcos/WORK_TIME_ENGINE_GUIDE.md`. The text is also in the Creator Book `Vision Instructions for QCOS.pdf`.
+8. 2026-11-04 19:08 IST (historical QCOS proposal): a Work-Time Engine with quaternion/octonion matrices, a time axis, relations, functions, and calculus was described as a long-term QCOS goal. The original matrix and guide are no longer in this repository. For current Saem product priorities and the limited kernel capabilities retained, see `docs/SAEM_LONG_TERM_ROADMAP.md`; do not treat the full proposed engine as implemented or as the current EdTech work queue.
 9. 2026-11-05 10:38 IST: build the algebraic foundations of `cos_alg` on Artin's Algebra, MIT 18.703/18.745 (NOT in the project: 18.701 and 18.755 are) and the uploaded books; the Cayley-Dickson tower from Q to the octonions must keep its integrity with no floating point and no C++ STL. Done and verified in slice 1.
 10. 2026-11-05 22:33 and 2026-11-06 10:25 IST: "Continue" and "Save instructions and Continue..": after each change of the live project instructions, take a verbatim dated snapshot with `python3 -I tools/snap_instructions.py <transcript.jsonl> docs/INSTRUCTIONS_<date>.md` (call `Projects project_info` first; the tool copies the last result without retyping), write what changed into section 6 below, save to the project, update the skill `qcos-daily-start`, then continue with the next item.
 11. 2026-11-09 09:08 UTC: "all the papers are verified by me and start building my edtech empire from now ! i want the dynamic website so i made the kernel and given you saem global edtech book to read what i want and all the books of physics, maths. computation, codes to create intuition, equations, algorithms, codes to make it real.. save my order start working and set my work time matrix to do this"
@@ -28,9 +28,8 @@ They change over time: on 2026-11-01 they added Rust to the frontend languages (
 ## 2. Daily start protocol (before any work item)
 
 1. Read `docs/STATUS.md`, `docs/PROGRESS_c17.md`, and the last three entries of `docs/DAILY_INTUITION.md`.
-   For Work-Time Engine work, also read `docs/qcos/WORKMATRIX.md` and
-   `docs/qcos/WORK_TIME_ENGINE_GUIDE.md`; the matrix controls slice order and
-   status, and the guide controls the repeatable work/checkpoint procedure.
+   For current product priorities, also read
+   `docs/SAEM_LONG_TERM_ROADMAP.md` and `docs/EXAM_TIME_MATRIX.md`.
 2. Choose the books for TODAY'S work from the book map below. At most three per work item.
 3. Read economically. `Projects.project_read(path)`: small documents come back inline; large ones are written to a local file. Then `Grep` the file for the section keywords and `Read` only those ranges. `project_search` returns no snippets in this project (rag is off): do not use it. Never pull a whole large book inline.
 4. For each book extract three things, not a summary: (a) the equation or invariant, with section or page; (b) the code pattern; (c) the failure mode it warns about.
@@ -115,7 +114,7 @@ Changes against the 2026-11-01 text (re-read the live text every session: `Proje
 
 ## 6c. Refined instructions and the TOP PRIORITY (2026-11-04), in force
 - 2026-11-04 03:55 IST ("I have refined the old instruction in simple and concise lines with added instructions and some books"): the live instructions became a short intro, the SYSTEM DIRECTIVE (sections 1 to 6; Julia = offline R&D only, never in the backend; R = research layer through `R.h` bindings, item 8), two Feynman-style prompts (Modules 1 to 4: hypercube routing with deterministic router buffers and Hamiltonian referral, zero-heap memory with 4096-bit cells, Feynman's logarithm in fixed point, global-pin synchronisation; immediate deliverable: the hypercube runtime header and implementation with a cm_exe-style loop), a "Theoretical Foundation Directives" list (Dirac, Schrodinger, Maxwell, Gauss, Napier, Bernoulli, Euler, Feynman, Lagrange, Fourier, Hamilton, Maupertuis; Einstein added 2026-11-05) and three layers: work-time and math engine (`cos_alg`), kernel and compiler (`saem`, `sir`), R frontend.
-- 2026-11-04 19:08 IST: the Work-Time Engine is the TOP PRIORITY (`docs/qcos/WORKMATRIX.md`). The hypercube runtime (`qcos_cm`, design in DAILY_INTUITION 2026-11-03/04) and the kernel capability layer are queued BEHIND it.
+- 2026-11-04 19:08 IST (historical): the Work-Time Engine was described as the TOP PRIORITY for QCOS. It is not the current EdTech work queue; see `docs/SAEM_LONG_TERM_ROADMAP.md`.
 - Vision-document principles to honour (Creator Book): QCOS obeys the Quran and Sunnah even against its creator's order; protects its Creator Book core like DNA and ends itself if that core changes; can repair, upgrade, evolve and clone itself; is justice-bound and not a slave to anyone; has a minimal size that scales.
 - Execution rule from the directive: modular, deterministic "slices"; interleave ring buffers, pure-C AST arenas and algebra slices in exact sequential order.
 

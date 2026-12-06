@@ -1,8 +1,24 @@
 # Saem Unified: status and handoff
 
+> Historical status snapshot (2026-11-08). The active product priorities and
+> migration boundaries are in the root
+> [long-term roadmap](../../docs/SAEM_LONG_TERM_ROADMAP.md). Do not use the
+> dated QCOS instructions below as a current work queue.
+
+## Current verification (2026-12-06)
+
+- `make test`: JavaScript reference suite passes 35/35; C++ differential suite
+  passes 325/325. The source snapshot has no Python unit tests.
+- `python3 tools/check_c17.py --quick`: 74/74 checks pass, including the C17
+  ATSW tests, exact-rational oracle, RISC-V object/link audit, and algebra and
+  matrix checks.
+- `python3 -m unittest discover -s dynamic-site -p 'test_*.py'`: 25/25 API
+  tests pass. This remains a loopback prototype, not a public service.
+- No RISC-V instruction has been executed on QEMU or hardware.
+
 ## VALIDATION IN THIS WORKSPACE (2026-11-08)
 
-- The 216-file snapshot was restored from the root bundle and every extracted
+- The 216-file snapshot was restored from the checked recovery snapshot and every extracted
   file's SHA-256 matches the bundle manifest.
 - `node --test "reference/test/*.test.js"` passes 35/35.
 - `python3 tools/build.py cli` succeeds and `python3 tests/diff/run.py`
@@ -30,15 +46,12 @@
 
 ## LATEST (2026-11-08): read this block first, then the PREVIOUS block and START HERE
 
-- Standing orders: `STANDING_ORDERS.md` (sections 1, 6c, 6d are new). TOP PRIORITY since 2026-11-04 19:08 IST: the Work-Time Engine, spec and slice table in `docs/qcos/WORKMATRIX.md`. Live project instructions were verified with `project_info` and saved verbatim in `INSTRUCTIONS_2026-11-06.md` (made with `tools/snap_instructions.py`).
+- Standing orders: `STANDING_ORDERS.md` (historical). The current Saem EdTech priorities and exact-computation boundaries are in the root `docs/SAEM_LONG_TERM_ROADMAP.md`; the finite ATSW action implementation is documented in `ATSW.md`.
 - DONE and VERIFIED: engine slice 1 `core/c17/cos_alg.{h,c}`, the exact Cayley-Dickson tower Q, Q(i), Hamilton quaternions, octonions (level 4+ refused: sedenion zero divisor (e1+e10)(e4-e15) = 0). Proofs: `core/tests/c17_alg_test.c` (353,429 exact checks, all pass), `tools/check_alg.py` against the independent pair-rule oracle `tools/alg_oracle.py` (19 groups, 23 of 23 seeded faults caught), Baez's published convention reached through an explicit isomorphism. `python3 tools/check_c17.py` = 69 of 69 checks, full run 1 min 32 s (gcc, clang, ASan/UBSan, zero-heap and no-global object audits, RISC-V object audit, headers as C17 and C++17).
 - Reading logged: `docs/DAILY_INTUITION.md` entry 2026-11-04 to 2026-11-06 (Baez, Artin, 18.701, 18.755, Hamilton's Lectures on Quaternions, Lagrange, Einstein 1916, Strang). Not yet read: Turing set, Fourier, MIT 18.03/8.04/8.321, `computation_structures-mit.pdf`.
 - DONE: slice 1.5 `cos_rat` wide addition/subtraction. The hand-written two-limb path uses no `__int128`; it reduces before checking fit. The 192,805-command Fraction oracle reports zero exact-fit refusals. `python3 tools/check_c17.py --quick` reports 54/55 only because `ld.lld` is unavailable for the linked RISC-V audit; all C17 O2 tests, including rational tests, pass.
-- CONTINUITY: the repeatable WTE resume, slice-order, verification, and
-  checkpoint procedure is in `docs/qcos/WORK_TIME_ENGINE_GUIDE.md`; the
-  authoritative slice status remains `docs/qcos/WORKMATRIX.md`. Rational S2
-  `cos_mat` is verified complete. Next kernel slice: S3 relations, constraints,
-  repair, and holonomy, in the fixed order.
+- CONTINUITY: this 2026-11-08 status is a historical snapshot, not an active
+  work queue. Use the root Saem roadmap for current product priorities.
 - READING: the full 686-page Saem Global EdTech PDF has a complete text review
   recorded in `docs/DAILY_INTUITION.md` and `books/edtech/README.md`. It is
   product context, not a WTE mathematics specification. Its companion remains

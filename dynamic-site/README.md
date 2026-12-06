@@ -13,10 +13,11 @@ The page exposes three bounded demonstrations:
 - exact squared norms in Q, Q(i), H, and O through
   `POST /api/v1/algebra/norm` (at most eight rational components).
 
-The ATSW endpoint is only a discrete exact-arithmetic prototype. It does not
-implement stationary-path search, null-vector superposition, observer-frame
-transforms, matrix synchronization, or the full ATSW engine. Algebra levels
-above octonions are refused, matching the C17 core's defined tower.
+The ATSW endpoint implements the first verified C17 kernel slice: exact
+discrete rational action evaluation through `cos_atsw_action_eval()`. It does
+not implement stationary-path search, null-vector superposition,
+observer-frame transforms, matrix synchronization, or the full ATSW engine.
+Algebra levels above octonions are refused, matching the C17 core's defined tower.
 
 ## Run locally
 

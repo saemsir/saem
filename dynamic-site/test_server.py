@@ -65,6 +65,93 @@ class DynamicKernelSiteTests(unittest.TestCase):
         self.assertEqual(headers.get_content_type(), "application/json")
         self.assertEqual(json.loads(body)["result"], "3/10")
 
+    def test_atsw_exact_action_result(self):
+        status, headers, body = self.request(
+            "/api/v1/atsw/action",
+            method="POST",
+            body=json.dumps({"points": [
+                {"mass": "2", "velocity": "3", "ds": "0.5"},
+                {"mass": "1", "velocity": "4", "ds": "1"},
+            ]}).encode("utf-8"),
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(headers.get_content_type(), "application/json")
+        payload = json.loads(body)
+        self.assertEqual(payload["action"], "7")
+        self.assertEqual(payload["pointCount"], 2)
+
+    def test_atsw_path_respects_the_32_point_bound(self):
+        points = [{"mass": "1", "velocity": "1", "ds": "1"} for _ in range(32)]
+        status, _, body = self.request(
+            "/api/v1/atsw/action",
+            method="POST",
+            body=json.dumps({"points": points}).encode("utf-8"),
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["action"], "32")
+
+        points.append({"mass": "1", "velocity": "1", "ds": "1"})
+        status, _, _ = self.request(
+            "/api/v1/atsw/action",
+            method="POST",
+            body=json.dumps({"points": points}).encode("utf-8"),
+        )
+        self.assertEqual(status, 400)
+
+    def test_exact_algebra_norm_through_octonions(self):
+        cases = [
+            (0, ["3"], "9"),
+            (1, ["3", "4"], "25"),
+            (1, ["0.5", "0.25"], "5/16"),
+            (2, ["1", "2", "2", "1"], "10"),
+            (3, ["1", "2", "3", "4", "5", "6", "7", "8"], "204"),
+        ]
+        for level, components, expected in cases:
+            with self.subTest(level=level):
+                status, _, body = self.request(
+                    "/api/v1/algebra/norm",
+                    method="POST",
+                    body=json.dumps({
+                        "level": level,
+                        "components": components,
+                    }).encode("utf-8"),
+                )
+                self.assertEqual(status, 200)
+                self.assertEqual(json.loads(body)["normSquared"], expected)
+
+    def test_algebra_norm_rejects_out_of_tower_and_bad_components(self):
+        for payload in (
+            {"level": 4, "components": ["1"]},
+            {"level": 2, "components": ["1", "2", "3", "4", "5"]},
+            {"level": True, "components": ["1"]},
+        ):
+            with self.subTest(payload=payload):
+                status, _, _ = self.request(
+                    "/api/v1/algebra/norm",
+                    method="POST",
+                    body=json.dumps(payload).encode("utf-8"),
+                )
+                self.assertEqual(status, 400)
+
+        status, _, body = self.request(
+            "/api/v1/algebra/norm",
+            method="POST",
+            body=json.dumps({"level": 1, "components": ["1/2"]}).encode("utf-8"),
+        )
+        self.assertEqual(status, 422)
+        self.assertEqual(json.loads(body)["error"], "invalid")
+
+        status, _, body = self.request(
+            "/api/v1/algebra/norm",
+            method="POST",
+            body=json.dumps({
+                "level": 0,
+                "components": ["9223372036854775807"],
+            }).encode("utf-8"),
+        )
+        self.assertEqual(status, 422)
+        self.assertEqual(json.loads(body)["error"], "range")
+
     def test_all_rational_operations(self):
         cases = [
             ("subtract", "1", "0.75", "1/4"),
@@ -155,6 +242,7 @@ class DynamicKernelSiteTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(headers.get_content_type(), "text/html")
         self.assertIn(b"Kernel lab", body)
+        self.assertIn(b"Algebra norm", body)
 
     def test_paper_inventory_endpoint_returns_current_manifest(self):
         status, headers, body = self.request("/api/v1/papers")

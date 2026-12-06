@@ -6,11 +6,15 @@ RUN apt-get update \
 
 WORKDIR /build
 COPY dynamic-site/kernel_bridge.c /build/kernel_bridge.c
+COPY saem-unified/core/c17/cos_alg.c /build/cos_alg.c
+COPY saem-unified/core/c17/cos_alg.h /build/cos_alg.h
+COPY saem-unified/core/c17/cos_limits.h /build/cos_limits.h
 COPY saem-unified/core/c17/cos_rat.c /build/cos_rat.c
 COPY saem-unified/core/c17/cos_rat.h /build/cos_rat.h
 COPY saem-unified/core/c17/cos_status.h /build/cos_status.h
 RUN gcc -std=c17 -O2 -Wall -Wextra -Werror -pedantic -fPIC -shared \
-    -I/build /build/kernel_bridge.c /build/cos_rat.c -o /build/libsaemkernel.so
+    -I/build /build/kernel_bridge.c /build/cos_rat.c /build/cos_alg.c \
+    -o /build/libsaemkernel.so
 
 FROM python:3.12-slim
 

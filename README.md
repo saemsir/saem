@@ -1,179 +1,217 @@
 # Saem Physics
 
-## Daily vision update — 2026-11-09
+Saem is a physics-learning website and an independently developed exact-computation
+kernel. The project keeps the public learning experience, local prototypes,
+exam-content pipeline, and QCOS kernel as separate layers so that a demo is not
+mistaken for a finished student service.
 
-### Past
+## What works today
 
-- Saem Physics has a live-in-repository static website and an original
-  interactive motion explainer.
-- The Saem Global EdTech reference book has been reviewed and its useful
-  product principles recorded: offline-first learning, clear visual
-  explanations, source provenance, and human review. See the
-  [book review](books/edtech/README.md) and
-  [daily intuition log](DAILY_INTUITION.md).
-- QCOS has verified exact algebra and the rational matrix API in S2. The next
-  planned Work-Time Engine slice is S3 relations, not a finished EdTech
-  backend; see the [work matrix](docs/qcos/WORKMATRIX.md).
+### Public static website
 
-### Present
+The root site is a static HTML/CSS/JavaScript website, deployable to GitHub
+Pages. It currently provides:
 
-Today I reviewed the public 3Blue1Brown homepage for broad visual-learning
-principles, then extended Saem Physics with its own illustrated mechanics
-principles, then added an original student practice room and a clear map of
-what works today versus what remains planned. Students can answer three
-conceptual and numerical kinematics questions, read worked reasoning, and
-resume local progress on the same device without an account. The interface
-links the C17 exact arithmetic/matrix kernel and tests while plainly noting
-that these are not web services. The channel feed still refreshes every six
-hours in that earlier version. No 3Blue1Brown artwork was copied; the Saem
-visual identity remains distinct.
+- A searchable, filterable physics lesson library and programming examples.
+- A YouTube channel upload feed refreshed during Pages builds, plus a live
+  player that loads only after the visitor chooses to play.
+- An interactive motion lab for exploring constant-acceleration motion.
+- Guided practice with progress saved in that browser, and an eight-question,
+  twelve-minute sample test with scoring and worked review. These are learning
+  examples, not official NEET/JEE mocks.
+- A paper-history outlook explorer and a separate corpus coverage explorer.
+  The static corpus is a text-free index of source metadata and candidate
+  keyword tags; those unreviewed tags are not presented as calibrated
+  predictions. Calibrated outlooks require eligible reviewed history and
+  past-only validation.
+- Private PDF practice in the browser, with an optional local answer-key file
+  matched to the selected PDF's SHA-256. It supports only the implemented
+  single-choice and numeric response formats; it is not a full exam importer.
 
-### Present — 2026-11-08 (continued)
+Student practice state and selected PDFs/answer keys remain in the browser.
+There is no student account or answer-upload service in this site.
 
-The public page now has an eight-question, 12-minute sample test with worked
-review and topic-level results, plus an experimental topic-frequency explorer
-that runs only on locally imported, cited, teacher-reviewed past-paper data.
-It requires at least five papers across three earlier years and labels its
-smoothed frequencies as exploratory—not an official or calibrated exam
-prediction. Channel uploads show as dated update cards with click-to-play,
-privacy-enhanced YouTube embeds; an on-demand player can show a public live
-channel broadcast. The feed snapshot refreshes hourly and the open page checks
-it every 15 minutes. YouTube's public Atom feed does not provide Community
-posts or live-status detection. See the
-[daily intuition log](DAILY_INTUITION.md) for model details and test evidence.
+### Local dynamic prototype
 
-The requested NEET/JEE exam-product scope is staged in the
-[Exam Time Matrix](docs/EXAM_TIME_MATRIX.md). The three paper folders contain
-papers the owner says they have personally verified; machine-readable
-metadata, question extraction, and item-level solution mapping are in progress.
-The versioned question/paper/rule contract and a checksummed inventory of 202
-source files are now implemented. The intended product is a dynamic student
-website backed by a versioned C17 service; its first loopback-only kernel/API
-slice is implemented in [dynamic-site/](dynamic-site/), while the current
-GitHub-Pages website remains static.
+`dynamic-site/` is a development prototype, not the public Pages backend. Its
+versioned API binds to loopback by default and exposes bounded demonstrations:
 
-The static Exam Time Matrix now includes a text-free index of all 202 supplied
-paper PDFs, exploratory past-only topic keyword signals, and a private
-browser-only timed mode for a PDF selected from the learner's device. Students
-can optionally load a local answer-key JSON with the matching PDF SHA-256,
-marking rule, and worked solutions; choice and numeric responses are scored in
-the browser. The key stays local and its review claim is not independently
-verified. Rebuild
-the corpus index with `python3 tools/build_exam_corpus.py`; only the generated
-metadata/candidate-topic index is deployed, never PDFs or extracted question
-text. Each Pages deployment refreshes the source inventory and incrementally
-builds the index; newly discovered files remain unreviewed and are excluded
-from the historical outlook until their owner-review status is verified.
+| Route | Capability |
+|---|---|
+| `GET /api/v1/health` | Report the API and linked kernel status. |
+| `GET /api/v1/papers` | Return the local paper-file inventory; not paper contents. |
+| `POST /api/v1/kernel/rational` | Exact rational add, subtract, multiply, and divide. |
+| `POST /api/v1/atsw/action` | Compute an exact finite discrete action-cost sum from 1-32 supplied points. |
+| `POST /api/v1/algebra/norm` | Compute an exact squared norm in Q, Q(i), H, or O, with up to 8 components. |
 
-The paper-history outlook now uses forward-year backtests and a logistic
-probability calibrator trained only on earlier out-of-fold years. It displays
-percentages only when the held-out Brier score beats the historical baseline
-and calibration error meets the set gate; otherwise it explicitly withholds
-probabilities. The supplied corpus's automatic keyword tags are not calibration
-labels. The exam area follows the EdTech book's geometric-tranquility and
-visual-reasoning guidance (pp. 58-62, 151-177) with restrained scroll reveals,
-small evidence bars, and reduced-motion support; no third-party artwork is
-used.
+The API validates JSON shape, input sizes, types, and operation bounds before
+calling the C17 bridge. Rational inputs and outputs are decimal strings, so
+these demonstrations do not silently pass through floating-point arithmetic.
+The algebra levels are Q, complex numbers, quaternions, and octonions; level 4
+and higher are unsupported and refused.
 
-### Future
+**ATSW status:** the action route is only a finite discrete sum of `m * v * ds`.
+It does not implement stationary-path search, null-vector superposition,
+observer transforms, WTM/RTM/STM/LTM/TLM synchronization, or the full ATSW
+engine. Those remain design and implementation work.
 
-Build the student and teacher experience, the offline EdTech workflow, and
-QCOS's exact-math capabilities in parallel where their interfaces do not
-conflict. Keep each lane small and testable, preserve the current boundaries,
-and integrate only through documented, verified interfaces. The
-[staged architecture](docs/SAEM_EDTECH_ARCHITECTURE.md) and
-[three-lane work order](docs/qcos/WORKMATRIX.md#21-cross-domain-parallel-work-order)
-describe that path.
+### QCOS and computational core
 
-## What you can do to complete the SAEM Global EdTech vision
+The active restored source tree is [`saem-unified/`](saem-unified/), separate
+from the root website. Its C17 kernel includes exact rational and algebra
+operations, bounded rational-matrix operations, and related state, gate,
+journal, seal, governance, and real-time modules. C++17 domain and reference
+engines are also maintained separately. Each subsystem's implementation and
+verification status is recorded in its own status documents; the presence of
+source code does not mean every engine is integrated into the website.
 
-### Inside GitHub
+The API currently bridges only the rational, algebra-norm, and discrete ATSW
+demonstrations listed above. Exam scoring, question generation, paper
+interpretation, and prediction are not kernel capabilities. No public student
+API currently calls this C17 service.
 
-1. Keep the three lanes visible in the
-   [work matrix](docs/qcos/WORKMATRIX.md); take one small, testable next step
-   in each lane when dependencies allow, and record what is planned versus
-   verified.
-2. Continue the kernel in its required order: advance to S3 relations only
-   after this verified rational S2 checkpoint; keep later matrix-algebra
-   extensions explicit rather than implying they are already implemented.
-3. Keep the product boundaries explicit: the static site is not the offline
-   app, the C++17 EdTech engine is not exposed as a website API, and the C17
-   QCOS kernel is not the customer-facing application.
-4. Add code, tests, and source/provenance notes together. Keep forecasts
-   transparent, avoid promises about exam questions, and require human review
-   for imported or generated learning content.
-5. Keep the YouTube feed workflow green and review the published latest-video
-   cards when channel uploads or the feed format changes. Build student
-   practice from teacher-reviewed content with source and solution provenance.
+## Architecture and data boundaries
 
-### Outside GitHub
+```text
+GitHub Pages
+  static HTML/CSS/JavaScript
+  ├─ public lesson and channel-feed data
+  ├─ text-free exam-corpus index
+  └─ student attempts and selected PDF practice kept in the browser
 
-1. Choose the first learner group, exam boards, launch region, and languages;
-   decide which learning workflow should be useful first.
-2. Gather question papers and learning materials you have permission to use.
-   Record their board, year, language, and source, and arrange teacher review
-   for extracted questions and solutions.
-3. Speak with students and teachers about device limits, offline use,
-   accessibility, and the mock-test experience; use their feedback to
-   prioritize the next small feature.
-4. Set a sustainable routine: make one manageable daily contribution, then
-   review progress and choose the next step rather than trying to build the
-   whole vision at once.
+Local dynamic prototype (loopback)
+  browser demo -> versioned Python API adapter -> narrow C bridge -> C17 kernel
+                    └-> paper inventory metadata (never PDF contents)
 
-The public front door for Saem Physics is a responsive, static website for
-students exploring lessons, exam solutions, and physics through computation.
-It includes a searchable lesson library, hourly refreshed channel uploads with
-click-to-play embeds and an on-demand channel live-stream player, an interactive
-motion explainer, guided practice, and a local timed sample test with worked
-answer review. Its experimental topic-frequency explorer accepts cited,
-teacher-reviewed paper history from a local
-JSON file; it does not claim to make a calibrated or official exam prediction.
-The map separates tested repository features from planned product
-capabilities. The site keeps the channel, playlist, admission, Telegram, and
-live-class links.
+Future student service (not deployed)
+  approved frontend -> authenticated, bounded backend
+                         ├─ reviewed exam-content/domain service
+                         └─ explicitly supported C17 kernel operations
+```
+
+Keep the layers distinct:
+
+- PDFs and extracted question text are not included in the public Pages
+  artifact or dynamic Docker image. Check source and redistribution rights
+  before publishing question content.
+- Filename hints and extracted topic candidates are not owner-confirmed
+  metadata. Preserve provenance and review status for every source and
+  question.
+- Forecasts must use papers earlier than their target year and must pass
+  past-only evaluation against a declared baseline before probabilities are
+  shown. A topic frequency is not a prediction of a particular question.
+- Keep student identity and attempts private by default. Accounts, sharing,
+  retention, and any server-side student data require explicit product and
+  privacy decisions.
+- The Docker/Cloud Run configuration is preview scaffolding, not a public
+  deployment. Do not remove its IAM-only access boundary to make a demo public.
 
 ## Run locally
 
-From the repository root:
+Serve the static site from the repository root:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Stop the server with Ctrl+C.
+Then open `http://localhost:8000`.
 
-## Publish with GitHub Pages
+Run the local dynamic prototype:
 
-The [Pages workflow](.github/workflows/deploy-pages.yml) deploys the website
-assets and generated channel-feed snapshot when changes are pushed to `main`
-or on its hourly refresh. It intentionally excludes research books, archives,
-and backend source from the Pages artifact. In GitHub, open **Settings → Pages**
-and select **GitHub Actions** as the build and deployment source. No build
-runtime is required to serve the site.
+```sh
+python3 -m pip install -r dynamic-site/requirements.txt
+python3 dynamic-site/server.py
+```
 
-The current public site is static: GitHub Pages does not execute the C17
-backend. The future exam product is intended to be a dynamic student website
-calling a separately deployed C17-backed service; that service and its
-backend-capable hosting are not implemented yet. The language examples are
-teaching sketches, not integrations. See the
-[staged architecture](docs/SAEM_EDTECH_ARCHITECTURE.md).
+Open the address printed by the server. Keep it on loopback for local
+development; it is not configured as a production service.
 
-## Project map
+## Validate
 
-- [index.html](index.html), [style.css](style.css), [script.js](script.js),
-  [student-studio.js](student-studio.js): public website, student practice,
-  and browser interactions.
-- [docs/qcos/](docs/qcos/): QCOS design and Work-Time Engine plan.
-- [Exam Time Matrix](docs/EXAM_TIME_MATRIX.md): staged paper, mock-test,
-  forecast, kernel, and dynamic student-website gates.
-- [Dynamic-site prototype](dynamic-site/README.md): local website and API
-  calling the existing C17 exact-rational kernel.
-- [Static exam corpus index](data/exam-corpus.json): generated source-hash
-  coverage and unreviewed year/topic candidates; no paper content.
-- [Work-Time Engine guide](docs/qcos/WORK_TIME_ENGINE_GUIDE.md): fixed slice
-  order, verification gates, and session handoff procedure.
-- [books/](books/): supplied physics, mathematics, computation, programming,
-  and EdTech reference PDFs, grouped by task.
-- [references/](references/): source archives and source snapshot, kept
-  separate from deployable site assets.
-- [saem-unified/](saem-unified/): restored C17/C++ source, tests, and tools.
+From the repository root:
+
+```sh
+python3 -m pip install -r dynamic-site/requirements.txt -r tools/requirements-exam-corpus.txt
+python3 dynamic-site/test_server.py
+python3 dynamic-site/test_exam_content.py
+node tools/test_student_studio.js
+python3 tools/test_build_exam_corpus.py
+python3 tools/test_exam_corpus_data.py
+```
+
+To rebuild the static exam-corpus index, run:
+
+```sh
+python3 tools/build_exam_corpus.py
+```
+
+The source-tree checks are independent. From `saem-unified/`:
+
+```sh
+make test
+make c17
+```
+
+These targets cover the JavaScript reference and C++ differential tests, and
+the C17 build/oracle/sanitizer checks respectively. Tool availability and
+results are local; consult `saem-unified/docs/STATUS.md` and
+`docs/SAEM_EDTECH_ARCHITECTURE.md` for current evidence.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `index.html`, `style.css`, `script.js` | Public static site. |
+| `student-studio.js` | Browser-side practice, paper workflow, and forecast logic. |
+| `data/exam-corpus.json` | Generated text-free exam-source index. |
+| `tools/` | Corpus build/validation and channel-feed preparation. |
+| `dynamic-site/` | Loopback API prototype, C bridge, browser demo, and tests. |
+| `saem-unified/` | Restored C++17 and C17 implementation, build tools, and tests. |
+| `QCOS/` | QCOS specifications and work/read matrices, including ATSW design. |
+| `docs/SAEM_EDTECH_ARCHITECTURE.md` | Product boundaries, evidence gates, and implementation plan. |
+| `docs/EXAM_TIME_MATRIX.md` | Exam-content workflow, status, and staged deliverables. |
+
+Use the buildable source tree in `saem-unified/` for kernel work. Archived
+bundle snapshots under `references/` are reference material, not the active
+build input.
+
+## How to move the project forward
+
+Follow the specification and status in `QCOS/INSTRUCTIONS_2026-11-29.md`,
+`QCOS/CONSTITUTION.md`, `QCOS/WORKMATRIX.md`, and
+`QCOS/READMATRIX.md`. In particular, keep the kernel's work-time gates in
+their documented order; do not describe an architectural plan as an
+implemented capability.
+
+1. **Finish ATSW as a tested kernel slice.** Translate the QCOS definition into
+   explicit types, invariants, bounded inputs, and refusal behavior. Implement
+   the required path/observer/synchronization stages in their specified order;
+   verify them against an independent oracle and adversarial boundary cases.
+   Keep the existing API sum labelled as a demonstration until this work is
+   complete.
+2. **Expose only verified operations.** Extend the versioned adapter after the
+   corresponding core behavior has tests. Define request and response schemas,
+   limits, errors, and compatibility tests; never return a success-shaped
+   fallback for unsupported inputs.
+3. **Map and review exam content.** Resolve source metadata and rights,
+   preserve hashes/provenance, and review extracted questions, assets, answer
+   keys, solutions, topics, language, and exam rules. Do not put unreviewed
+   content into student mocks or forecasts.
+4. **Build one exact exam workflow at a time.** Implement a selected
+   exam/rule-profile mock with supported question types, timing, navigation,
+   scoring, and worked review. Test against reviewed fixtures before expanding
+   to other exams or formats.
+5. **Validate the learning outlook.** Keep target-year data out of training,
+   report coverage and uncertainty, compare against a historical baseline,
+   and suppress probabilities unless held-out evidence meets documented
+   thresholds. Do not claim question-level prediction without separate
+   evidence.
+6. **Choose production hosting deliberately.** Before deploying a student
+   service, settle authentication, privacy/retention, content permissions,
+   rate and resource limits, observability, recovery, accessibility, and
+   operational ownership. Keep GitHub Pages as the static site until a
+   separately reviewed backend is ready.
+
+The project is ready to progress through small, independently testable
+deliverables: reviewed source mapping, a single ATSW slice, one reviewed exam
+profile, and only then a production service.

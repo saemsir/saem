@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "cos_alg.h"
 #include "cos_rat.h"
 #include "cos_status.h"
 
@@ -37,6 +38,36 @@ int saem_kernel_rational(const char *operation, const char *left_text,
   if (status != COS_OK) return status;
 
   const size_t length = cos_rat_format(result, formatted, sizeof formatted);
+  if (length == 0U || length >= out_capacity) return COS_E_RANGE;
+  memcpy(out, formatted, length + 1U);
+  return COS_OK;
+}
+
+int saem_kernel_algebra_norm(uint32_t level, const char *const *component_text,
+                             size_t count, char *out, size_t out_capacity) {
+  const uint32_t dimension = cos_alg_dim(level);
+  CosAlg value;
+  CosRat norm;
+  CosStatus status;
+  char formatted[64];
+
+  if (dimension == 0U || component_text == NULL || count == 0U ||
+      count > dimension || out == NULL || out_capacity == 0U) {
+    return COS_E_INVALID;
+  }
+
+  cos_alg_zero(&value);
+  for (size_t i = 0; i < count; ++i) {
+    if (component_text[i] == NULL) return COS_E_INVALID;
+    status = cos_rat_parse((const uint8_t *)component_text[i],
+                           strlen(component_text[i]), &value.c[i]);
+    if (status != COS_OK) return status;
+  }
+
+  status = cos_alg_norm2(level, &value, &norm);
+  if (status != COS_OK) return status;
+
+  const size_t length = cos_rat_format(norm, formatted, sizeof formatted);
   if (length == 0U || length >= out_capacity) return COS_E_RANGE;
   memcpy(out, formatted, length + 1U);
   return COS_OK;

@@ -11,6 +11,9 @@
 !saem-unified/
 !saem-unified/core/
 !saem-unified/core/c17/
+!saem-unified/core/c17/cos_alg.c
+!saem-unified/core/c17/cos_alg.h
+!saem-unified/core/c17/cos_limits.h
 !saem-unified/core/c17/cos_rat.c
 !saem-unified/core/c17/cos_rat.h
 !saem-unified/core/c17/cos_status.h

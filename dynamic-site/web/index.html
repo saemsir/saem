@@ -58,6 +58,67 @@
       </div>
     </section>
 
+    <section class="atsw-lab" aria-labelledby="atsw-lab-title">
+      <div class="lab-heading">
+        <div>
+          <p class="eyebrow">QCOS · ATSW prototype</p>
+          <h2 id="atsw-lab-title">Discrete action</h2>
+        </div>
+        <p id="atsw-status" class="kernel-status" role="status" aria-live="polite">Exact rational action: ready</p>
+      </div>
+      <p class="lede">Sum the discrete Maupertuis transition cost <strong>A = Σ m·v·ds</strong> for up to 32 bounded points. This local prototype uses the C17 rational kernel; it is not a claim about the full ATSW manifold implementation.</p>
+      <form id="atsw-form">
+        <div id="atsw-points" class="atsw-points">
+          <fieldset class="atsw-point">
+            <legend>Point 1</legend>
+            <label>Mass<input data-field="mass" type="text" inputmode="decimal" value="2" maxlength="64" required></label>
+            <label>Velocity<input data-field="velocity" type="text" inputmode="decimal" value="3" maxlength="64" required></label>
+            <label>Displacement ds<input data-field="ds" type="text" inputmode="decimal" value="0.5" maxlength="64" required></label>
+          </fieldset>
+        </div>
+        <button id="atsw-add-point" class="secondary-button" type="button">Add path point <span aria-hidden="true">+</span></button>
+        <button type="submit">Evaluate exact action <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="answer" aria-live="polite">
+        <span class="answer-label">STATIONARY-COST SUM</span>
+        <output id="atsw-result">—</output>
+        <p id="atsw-result-status">One exact point will be evaluated.</p>
+      </div>
+    </section>
+
+    <section class="algebra-lab" aria-labelledby="algebra-title">
+      <div class="lab-heading">
+        <div>
+          <p class="eyebrow">QCOS · COS_ALG</p>
+          <h2 id="algebra-title">Algebra norm</h2>
+        </div>
+        <p>Exact rational tower · Q through octonions</p>
+      </div>
+      <p class="lede">Evaluate the squared norm, the sum of the component squares, in the existing C17 Cayley–Dickson implementation. Levels are bounded: Q, Q(i), Hamilton quaternions, and octonions. Higher levels are refused by the core.</p>
+      <form id="algebra-form">
+        <label>
+          Algebra level
+          <select id="algebra-level" name="level">
+            <option value="0">0 · Q (1 component)</option>
+            <option value="1" selected>1 · Q(i) (2 components)</option>
+            <option value="2">2 · H (4 components)</option>
+            <option value="3">3 · O (8 components)</option>
+          </select>
+        </label>
+        <label>
+          Components (exact decimals, comma separated)
+          <input id="algebra-components" name="components" type="text" value="3,4" maxlength="511" required aria-describedby="algebra-help">
+        </label>
+        <button type="submit">Compute exact squared norm <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="algebra-help" class="input-help">For example, level 1 with 3,4 represents 3 + 4i, whose squared norm is 25. Unspecified trailing components are zero.</p>
+      <div class="answer" aria-live="polite">
+        <span class="answer-label">EXACT NORM SQUARED</span>
+        <output id="algebra-result">—</output>
+        <p id="algebra-result-status">The answer will appear here.</p>
+      </div>
+    </section>
+
     <section class="principle" aria-labelledby="principle-title">
       <p class="eyebrow">What the kernel guarantees</p>
       <h2 id="principle-title">Exact result <em>or refusal.</em></h2>

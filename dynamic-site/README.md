@@ -1,9 +1,22 @@
 # Saem dynamic-site prototype
 
-This is the first local vertical slice for the Exam Time Matrix: a small
-dynamic learning page calls a versioned API, and the API invokes the existing
-C17 `cos_rat` implementation. The browser does not reimplement or emulate the
-kernel.
+This is a local vertical slice for the Exam Time Matrix and selected QCOS
+mathematics: a small dynamic learning page calls a versioned API, and the API
+invokes the existing C17 `cos_rat` and `cos_alg` implementations. The browser
+does not reimplement or emulate the kernel.
+
+The page exposes three bounded demonstrations:
+
+- exact rational arithmetic through `POST /api/v1/kernel/rational`;
+- a discrete ATSW action sum, `A = Σ m·v·ds`, through
+  `POST /api/v1/atsw/action` (at most 32 points);
+- exact squared norms in Q, Q(i), H, and O through
+  `POST /api/v1/algebra/norm` (at most eight rational components).
+
+The ATSW endpoint is only a discrete exact-arithmetic prototype. It does not
+implement stationary-path search, null-vector superposition, observer-frame
+transforms, matrix synchronization, or the full ATSW engine. Algebra levels
+above octonions are refused, matching the C17 core's defined tower.
 
 ## Run locally
 
@@ -74,8 +87,9 @@ python3 dynamic-site/test_exam_content.py
 ```
 
 The test suite compiles the bridge against the repository's C17 `cos_rat.c`
-and checks exact results, explicit kernel refusals, bounded HTTP input,
-versioned routes, and the local page. The content-contract tests validate the
+and `cos_alg.c` and checks exact results, octonion-level norms, explicit
+kernel refusals, bounded HTTP input, versioned routes, and the local page. The
+content-contract tests validate the
 versioned JSON Schema, record relationships, source hashes, and the separate
 paper/question/solution review gates.
 

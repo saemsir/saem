@@ -113,6 +113,7 @@ def build_kernel_library(output_dir):
         str(KERNEL_ROOT),
         str(ROOT / "kernel_bridge.c"),
         str(KERNEL_ROOT / "cos_rat.c"),
+        str(KERNEL_ROOT / "cos_alg.c"),
         "-o",
         str(output_path),
     ]
@@ -135,6 +136,14 @@ class C17Kernel:
             ctypes.c_size_t,
         ]
         self.library.saem_kernel_rational.restype = ctypes.c_int
+        self.library.saem_kernel_algebra_norm.argtypes = [
+            ctypes.c_uint32,
+            ctypes.POINTER(ctypes.c_char_p),
+            ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_char),
+            ctypes.c_size_t,
+        ]
+        self.library.saem_kernel_algebra_norm.restype = ctypes.c_int
 
     def calculate(self, operation, left, right):
         output = ctypes.create_string_buffer(MAX_OUTPUT_BYTES)
@@ -142,6 +151,38 @@ class C17Kernel:
             operation.encode("ascii"),
             left.encode("ascii"),
             right.encode("ascii"),
+            output,
+            len(output),
+        )
+        return status, output.value.decode("ascii") if status == 0 else None
+
+    def calculate_atsw_action(self, points):
+        total = "0"
+        for point in points:
+            status, product = self.calculate(
+                "multiply",
+                point["mass"],
+                point["velocity"],
+            )
+            if status != 0:
+                return status, None
+            status, segment = self.calculate("multiply", product, point["ds"])
+            if status != 0:
+                return status, None
+            status, total = self.calculate("add", total, segment)
+            if status != 0:
+                return status, None
+        return 0, total
+
+    def algebra_norm(self, level, components):
+        encoded = (ctypes.c_char_p * len(components))(
+            *(component.encode("ascii") for component in components)
+        )
+        output = ctypes.create_string_buffer(MAX_OUTPUT_BYTES)
+        status = self.library.saem_kernel_algebra_norm(
+            level,
+            encoded,
+            len(components),
             output,
             len(output),
         )
@@ -211,7 +252,7 @@ def make_handler(kernel, inventory_path):
             if path.path == "/api/v1/health":
                 self.send_json(200, {
                     "apiVersion": 1,
-                    "kernel": "C17 cos_rat",
+                    "kernel": "C17 cos_rat + cos_alg",
                     "status": "ok",
                 })
                 return
@@ -238,7 +279,7 @@ def make_handler(kernel, inventory_path):
         def do_POST(self):
             self.close_connection = True
             path = urlsplit(self.path)
-            if path.path != "/api/v1/kernel/rational" or path.query:
+            if path.query:
                 self.send_error(404)
                 return
             if self.headers.get_content_type() != "application/json":
@@ -271,6 +312,82 @@ def make_handler(kernel, inventory_path):
                                      parse_constant=reject_json_constant)
             except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
                 self.send_error(400)
+                return
+            if path.path == "/api/v1/atsw/action":
+                if not isinstance(payload, dict) or set(payload) != {"points"}:
+                    self.send_error(400)
+                    return
+                points = payload["points"]
+                if not isinstance(points, list) or not 1 <= len(points) <= 32:
+                    self.send_error(400)
+                    return
+                for point in points:
+                    if (not isinstance(point, dict) or set(point) != {"mass", "velocity", "ds"} or
+                            not all(isinstance(point[name], str) for name in ("mass", "velocity", "ds")) or
+                            any("\x00" in point[name] or len(point[name]) > MAX_OPERAND_CHARS
+                                for name in ("mass", "velocity", "ds"))):
+                        self.send_error(400)
+                        return
+                try:
+                    for point in points:
+                        for name in ("mass", "velocity", "ds"):
+                            point[name].encode("ascii")
+                except UnicodeEncodeError:
+                    self.send_error(400)
+                    return
+                status, result = kernel.calculate_atsw_action(points)
+                if status != 0:
+                    self.send_json(422, {
+                        "error": STATUS_NAMES.get(status, "kernel_error"),
+                        "message": "The C17 kernel refused this ATSW action.",
+                    })
+                    return
+                self.send_json(200, {
+                    "apiVersion": 1,
+                    "engine": "ATSW exact-rational prototype",
+                    "pointCount": len(points),
+                    "action": result,
+                })
+                return
+            if path.path == "/api/v1/algebra/norm":
+                if (not isinstance(payload, dict) or set(payload) != {"level", "components"} or
+                        type(payload["level"]) is not int or
+                        not isinstance(payload["components"], list)):
+                    self.send_error(400)
+                    return
+                level = payload["level"]
+                components = payload["components"]
+                dimension = 1 << level if 0 <= level <= 3 else 0
+                if not dimension or not 1 <= len(components) <= dimension:
+                    self.send_error(400)
+                    return
+                if any(not isinstance(value, str) or "\x00" in value or
+                       len(value) > MAX_OPERAND_CHARS for value in components):
+                    self.send_error(400)
+                    return
+                try:
+                    for value in components:
+                        value.encode("ascii")
+                except UnicodeEncodeError:
+                    self.send_error(400)
+                    return
+                status, norm = kernel.algebra_norm(level, components)
+                if status != 0:
+                    self.send_json(422, {
+                        "error": STATUS_NAMES.get(status, "kernel_error"),
+                        "message": "The exact Cayley-Dickson operation was refused.",
+                    })
+                    return
+                levels = ("Q", "Q(i)", "H", "O")
+                self.send_json(200, {
+                    "apiVersion": 1,
+                    "algebra": levels[level],
+                    "level": level,
+                    "normSquared": norm,
+                })
+                return
+            if path.path != "/api/v1/kernel/rational":
+                self.send_error(404)
                 return
             if not isinstance(payload, dict) or set(payload) != {"operation", "left", "right"}:
                 self.send_error(400)
